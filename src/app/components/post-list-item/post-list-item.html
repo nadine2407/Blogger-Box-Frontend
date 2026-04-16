@@ -1,0 +1,12 @@
+<div class="post-card" [routerLink]="['/posts', post.id]">
+  <div class="post-card-body">
+    <span class="category-badge">{{ post.category?.name }}</span>
+    <h5 class="post-title">{{ post.title }}</h5>
+    <p class="post-excerpt">{{ post.content | slice:0:130 }}...</p>
+  </div>
+  <div class="post-card-footer">
+    <i class="bi bi-calendar3"></i>
+    {{ post.createdDate | date:'d MMM yyyy' }}
+    <span class="ms-auto read-more">Lire <i class="bi bi-arrow-right"></i></span>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<!-- Hero -->
+<div class="hero mb-5">
+  <h1 class="hero-title">BloggerBox</h1>
+  <p class="hero-subtitle">Découvrez des articles sur tous les sujets qui vous passionnent</p>
+
+  <!-- Search bar -->
+  <div class="search-wrapper mt-4">
+    <i class="bi bi-search search-icon"></i>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Rechercher un article..."
+      [value]="searchValue"
+      (input)="onSearch($any($event.target).value)"
+    />
+  </div>
+</div>
+
+<!-- Category filters -->
+<div class="mb-4">
+  <div class="category-filters">
+    <button class="filter-btn" [class.active]="selectedCategoryId === undefined" (click)="selectCategory()">
+      Tous
+    </button>
+    <button
+      *ngFor="let cat of categories"
+      class="filter-btn"
+      [class.active]="selectedCategoryId === cat.id"
+      (click)="selectCategory(cat.id)">
+      {{ cat.name }}
+    </button>
+  </div>
+</div>
+
+<!-- Posts grid -->
+<ng-container *ngIf="(posts$ | async) as posts; else loading">
+  <ng-container *ngIf="posts.length > 0; else noPosts">
+    <div class="posts-grid">
+      <app-post-list-item *ngFor="let post of posts" [post]="post"></app-post-list-item>
+    </div>
+  </ng-container>
+</ng-container>
+
+<ng-template #loading>
+  <div class="text-center py-5">
+    <div class="spinner-border text-dark" role="status"></div>
+  </div>
+</ng-template>
+
+<ng-template #noPosts>
+  <div class="empty-state">
+    <i class="bi bi-journal-x empty-icon"></i>
+    <p>Aucun article trouvé.</p>
+    <button class="btn btn-outline-dark btn-sm" (click)="selectCategory(); onSearch('')">Réinitialiser</button>
+  </div>
+</ng-template>

@@ -1,0 +1,31 @@
+<ng-container *ngIf="(post$ | async) as post; else loading">
+  <div class="detail-hero">
+    <div class="container">
+      <a [routerLink]="['/']" class="back-link">
+        <i class="bi bi-arrow-left"></i> Retour
+      </a>
+      <div class="detail-meta">
+        <span class="category-badge">{{ post.category?.name }}</span>
+        <span class="detail-date">
+          <i class="bi bi-calendar3"></i>
+          {{ post.createdDate | date:'d MMMM yyyy' }}
+        </span>
+      </div>
+      <h1 class="detail-title">{{ post.title }}</h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="detail-body">
+      <p *ngFor="let paragraph of post.content.split('\n')" class="detail-paragraph">
+        {{ paragraph }}
+      </p>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #loading>
+  <div class="text-center py-5">
+    <div class="spinner-border text-dark" role="status"></div>
+  </div>
+</ng-template>
